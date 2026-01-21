@@ -1,0 +1,144 @@
+{
+  "intent": [
+    {
+      "name": "list_movies",
+      "description": "Get a list of all available movies.",
+      "endpoint": "http://localhost:3000/movies",
+      "method": "GET",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_movie",
+      "description": "Get details of a specific movie by its ID.",
+      "endpoint": "http://localhost:3000/movies/{id}",
+      "method": "GET",
+      "path_parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The unique identifier of the movie"
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "list_shows",
+      "description": "Get a list of all shows, optionally filtered by movie.",
+      "endpoint": "http://localhost:3000/shows",
+      "method": "GET",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "movieId": {
+            "type": "string",
+            "description": "Filter shows by movie ID"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_show",
+      "description": "Get details of a specific show by its ID.",
+      "endpoint": "http://localhost:3000/shows/{id}",
+      "method": "GET",
+      "path_parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The unique identifier of the show"
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "get_seats",
+      "description": "Get seat availability for a specific show.",
+      "endpoint": "http://localhost:3000/seats",
+      "method": "GET",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "showId": {
+            "type": "string",
+            "description": "The ID of the show to get seats for"
+          }
+        },
+        "required": ["showId"]
+      }
+    },
+    {
+      "name": "create_booking",
+      "description": "Create a new booking for seats at a show.",
+      "endpoint": "http://localhost:3000/bookings",
+      "method": "POST",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "showId": {
+            "type": "string",
+            "description": "The ID of the show to book"
+          },
+          "seatIds": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "List of seat IDs to book"
+          },
+          "userId": {
+            "type": "string",
+            "description": "The ID of the user making the booking"
+          }
+        },
+        "required": ["showId", "seatIds", "userId"]
+      }
+    },
+    {
+      "name": "get_booking",
+      "description": "Get details of a specific booking by its ID.",
+      "endpoint": "http://localhost:3000/bookings/{id}",
+      "method": "GET",
+      "path_parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The unique identifier of the booking"
+          }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "list_user_bookings",
+      "description": "Get all bookings for a specific user.",
+      "endpoint": "http://localhost:3000/bookings",
+      "method": "GET",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The ID of the user to get bookings for"
+          }
+        },
+        "required": ["userId"]
+      }
+    },
+    {
+      "name": "health_check",
+      "description": "Check if the API server is running.",
+      "endpoint": "http://localhost:3000/health",
+      "method": "GET",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}
