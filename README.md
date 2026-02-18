@@ -6,7 +6,7 @@ Simple movie booking backend API built with Node.js and TypeScript.
 
 ```bash
 npm install
-npm run dev
+npm start
 ```
 
 ## API Endpoints
